@@ -60,7 +60,7 @@ export const EXERCISE_LIBRARY: LibraryExercise[] = [
   ex('machine_row_unilateral', 'Tirage horizontal machine (un bras)', ['BACK', 'BICEPS'], ['MACHINE'], { notes: "Aussi appelé rowing unilatéral à la machine (type Hammer Strength) : poitrine contre le support, tirer la poignée vers la hanche, répétitions par bras." }),
   ex('row_bb', 'Rowing barre', ['BACK', 'BICEPS', 'LOWER_BACK'], ['BARBELL']),
   ex('row_db', 'Rowing haltère unilatéral', ['BACK', 'BICEPS'], ['DUMBBELL', 'BENCH'], { notes: "Charge d'un seul haltère, répétitions par bras." }),
-  ex('deadlift', 'Soulevé de terre', ['HAMSTRINGS', 'GLUTES', 'LOWER_BACK', 'BACK'], ['BARBELL']),
+  ex('deadlift', 'Soulevé de terre (deadlift)', ['HAMSTRINGS', 'GLUTES', 'LOWER_BACK', 'BACK'], ['BARBELL']),
   ex('curl_db', 'Curl biceps haltères', ['BICEPS', 'FOREARMS'], ['DUMBBELL'], PER),
   ex('curl_ez', 'Curl barre EZ', ['BICEPS'], ['EZ_BAR']),
   ex('hammer_curl', 'Curl marteau', ['BICEPS', 'FOREARMS'], ['DUMBBELL'], PER),
