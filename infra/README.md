@@ -18,16 +18,19 @@ Récupère le `ConnectionArn` retourné, puis va dans la console AWS :
 
 ## 2. Secret Secrets Manager (déjà créé)
 
-Le secret `gympulse/secrets` contient déjà les deux environnements :
+Le secret `apps/secrets` est partagé entre les applications (un seul secret facturé) :
 
 ```json
 {
-  "preprod": { "MONGO_URI": "...", "DB_NAME": "gympulse" },
-  "prod": { "MONGO_URI": "...", "DB_NAME": "gympulse" }
+  "gympulse": {
+    "preprod": { "MONGO_URI": "...", "DB_NAME": "gympulse" },
+    "prod": { "MONGO_URI": "...", "DB_NAME": "gympulse" }
+  },
+  "kaddie": { "preprod": { ... }, "prod": { ... } }
 }
 ```
 
-Le stage `dev` du pipeline lit la clé `preprod`, le stage `prod` lit la clé `prod`.
+Le stage `dev` du pipeline lit `gympulse.preprod`, le stage `prod` lit `gympulse.prod`.
 Chaque build récupère le secret via `aws secretsmanager get-secret-value` et exporte
 `MONGODB_URI` / `MONGODB_DB_NAME` avant `serverless deploy` (voir `buildspec-dev.yml` /
 `buildspec-prod.yml`).
@@ -45,8 +48,8 @@ aws cloudformation deploy \
       GitHubOwner=langston8182 \
       GitHubRepo=gympulse-api \
       GitHubBranch=main \
-      SecretsManagerSecretName=gympulse/secrets \
-      SecretsManagerSecretArn=arn:aws:secretsmanager:eu-west-3:489767271637:secret:gympulse/secrets-<suffixe>
+      SecretsManagerSecretName=apps/secrets \
+      SecretsManagerSecretArn=arn:aws:secretsmanager:eu-west-3:489767271637:secret:apps/secrets-<suffixe>
 ```
 
 ## 4. Déclenchement

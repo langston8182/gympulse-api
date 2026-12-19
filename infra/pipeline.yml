@@ -21,10 +21,10 @@ Parameters:
       au préalable dans la console AWS - voir README infra).
   SecretsManagerSecretName:
     Type: String
-    Default: gympulse/secrets
+    Default: apps/secrets
     Description: >
-      Nom du secret Secrets Manager contenant les clés "preprod" et "prod",
-      chacune avec MONGO_URI et DB_NAME.
+      Nom du secret Secrets Manager partagé entre les applications, au format
+      { "<app>": { "preprod": {MONGO_URI, DB_NAME}, "prod": {...} } }.
   SecretsManagerSecretArn:
     Type: String
     Description: ARN du secret Secrets Manager (pour restreindre l'accès IAM)
